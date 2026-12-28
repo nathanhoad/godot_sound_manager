@@ -1,0 +1,23 @@
+[gd_scene format=3 uid="uid://0xmqnvardf"]
+
+[ext_resource type="Texture2D" uid="uid://buyqn82jrgqea" path="res://icon.svg" id="1_7afwy"]
+[ext_resource type="Script" uid="uid://cwwrj7kqg7f3y" path="res://addons/sound_manager/nodes/sound_starter.gd" id="2_gyg7a"]
+[ext_resource type="AudioStream" uid="uid://0ijba4nv63eo" path="res://examples/sound.wav" id="3_v8tb8"]
+
+[sub_resource type="AudioStreamRandomizer" id="AudioStreamRandomizer_7afwy"]
+random_pitch = 1.587401
+streams_count = 1
+stream_0/stream = ExtResource("3_v8tb8")
+
+[node name="Thing" type="Node2D" unique_id=184426805]
+
+[node name="Sprite" type="Sprite2D" parent="." unique_id=953569545]
+scale = Vector2(0.057617188, 0.057617188)
+texture = ExtResource("1_7afwy")
+
+[node name="SoundStarter" type="Node" parent="." unique_id=870384258]
+script = ExtResource("2_gyg7a")
+sound = SubResource("AudioStreamRandomizer_7afwy")
+play_as = "sound"
+play_when = "ready"
+metadata/_custom_type_script = "uid://cwwrj7kqg7f3y"

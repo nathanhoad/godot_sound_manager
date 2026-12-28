@@ -1,4 +1,4 @@
-<img src="docs/logo.svg" width="128" height="128">
+<img src="./docs/files/logo.svg" width="128" height="128">
 
 # Sound Manager _for Godot 4.6+_
 
@@ -15,6 +15,7 @@ A simple music and sound effect player for the [Godot Engine](https://godotengin
 - Handles music crossfades
 - Autodetect probable audio buses for both sounds and music
 - Splits sounds up into UI sounds and local sounds
+- Provies a SoundStarter node for convenience
 - Supports both GDScript and C#
 
 ## Installation
@@ -25,10 +26,11 @@ Enable `SoundManager` in project plugins.
 
 ## Documentation
 
-- [Sound effects](docs/Sounds.md)
-- [Ambient sounds](docs/AmbientSounds.md)
-- [Music](docs/Music.md)
-- [C#](docs/CSharp.md)
+- [Sound effects](./docs/sounds.md)
+- [Ambient sounds](./docs/ambient-sounds.md)
+- [Music](./docs/music.md)
+- [SoundStarter node](./docs/nodes-sound-starter.md)
+- [C#](./docs/csharp.md)
 
 ## Contributors
 
