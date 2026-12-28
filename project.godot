@@ -31,6 +31,11 @@ gdscript/warnings/shadowed_global_identifier=2
 gdscript/warnings/untyped_declaration=2
 gdscript/warnings/inferred_declaration=2
 
+[display]
+
+window/size/viewport_width=1920
+window/size/viewport_height=1080
+
 [dotnet]
 
 project/assembly_name="Sound Manager"

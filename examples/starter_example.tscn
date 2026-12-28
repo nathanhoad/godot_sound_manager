@@ -1,0 +1,17 @@
+[gd_scene format=3 uid="uid://b2ryhu0vud3ft"]
+
+[ext_resource type="Script" uid="uid://co7v7feygmt1p" path="res://examples/starter_example.gd" id="1_fouwe"]
+[ext_resource type="PackedScene" uid="uid://0xmqnvardf" path="res://examples/sound_starter_thing.tscn" id="2_vl1nb"]
+
+[node name="StarterExample" type="Node2D" unique_id=660146758]
+script = ExtResource("1_fouwe")
+thing_scene = ExtResource("2_vl1nb")
+
+[node name="SpawnButton" type="Button" parent="." unique_id=1320886750]
+offset_left = 34.0
+offset_top = 25.0
+offset_right = 151.0
+offset_bottom = 56.0
+text = "Spawn a thing"
+
+[connection signal="pressed" from="SpawnButton" to="." method="_on_spawn_button_pressed"]
