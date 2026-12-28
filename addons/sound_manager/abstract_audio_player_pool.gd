@@ -122,10 +122,18 @@ func fade_volume(player: AudioStreamPlayer, from_volume: float, to_volume: float
 		# Fade in
 		tween.tween_property(player, "volume_db", to_volume, duration).set_trans(Tween.TRANS_QUAD).set_ease(Tween.EASE_OUT)
 
+	tween.set_meta("to_volume", to_volume)
 	_tweens[player] = tween
 	tween.finished.connect(_on_fade_completed.bind(player, tween, from_volume, to_volume, duration))
 
 	return player
+
+
+func is_fading_out(player: AudioStreamPlayer) -> bool:
+	if not _tweens.has(player): return false
+
+	var tween: Tween = _tweens.get(player)
+	return tween.is_valid() and tween.get_meta("to_volume", 0.0) <= -79.0
 
 
 #region Helpers
