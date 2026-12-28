@@ -15,12 +15,12 @@ compatibility/default_parent_skeleton_in_mesh_instance_3d=true
 [application]
 
 config/name="Sound Manager"
-config/features=PackedStringArray("4.6", "C#", "Forward Plus")
+config/features=PackedStringArray("4.8", "C#", "Forward Plus")
 config/icon="res://icon.svg"
 
 [autoload]
 
-SoundManager="*uid://6q1wagejt60k"
+SoundManager="*res://addons/sound_manager/sound_manager.gd"
 
 [debug]
 
