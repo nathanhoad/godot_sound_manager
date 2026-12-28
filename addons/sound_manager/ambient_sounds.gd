@@ -4,8 +4,15 @@ extends "./abstract_audio_player_pool.gd"
 func play(resource: AudioStream, fade_in_duration: float, override_bus: String = "") -> AudioStreamPlayer:
 	var player: AudioStreamPlayer = get_busy_player_with_resource(resource)
 
-	# If it's already playing then don't play it again
-	if is_instance_valid(player): return player
+	if is_instance_valid(player):
+		# If it's in the middle of fading out then fade it back in from wherever it got to,
+		# taking proportionally less time than a full fade in.
+		if is_fading_out(player):
+			var remaining: float = clampf(absf(player.volume_db) / 80.0, 0.0, 1.0)
+			fade_volume(player, player.volume_db, 0.0, fade_in_duration * remaining)
+
+		# Otherwise it's already playing so don't play it again
+		return player
 
 	player = prepare(resource, override_bus)
 	fade_volume(player, -80.0, 0.0, fade_in_duration)
