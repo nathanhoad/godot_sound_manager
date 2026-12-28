@@ -25,6 +25,18 @@ namespace NathanHoad
             set => ((Node)Instance.Get("ui_sound_effects")).ProcessMode = value;
         }
 
+        public static bool SoundOncePerFrame
+        {
+            get => (bool)Instance.Get("sound_once_per_frame");
+            set => Instance.Set("sound_once_per_frame", value);
+        }
+
+        public static bool UISoundOncePerFrame
+        {
+            get => (bool)Instance.Get("ui_sound_once_per_frame");
+            set => Instance.Set("ui_sound_once_per_frame", value);
+        }
+
         public static ProcessModeEnum AmbientSoundProcessMode
         {
             get => ((Node)Instance.Get("ambient_sounds")).ProcessMode;

@@ -16,6 +16,18 @@ var sound_process_mode: ProcessMode:
 	get:
 		return sound_effects.process_mode
 
+var sound_once_per_frame: bool:
+	set(value):
+		sound_effects.once_per_frame = value
+	get:
+		return sound_effects.once_per_frame
+
+var ui_sound_once_per_frame: bool:
+	set(value):
+		ui_sound_effects.once_per_frame = value
+	get:
+		return ui_sound_effects.once_per_frame
+
 var ui_sound_process_mode: ProcessMode:
 	set(value):
 		ui_sound_effects.process_mode = value
